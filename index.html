@@ -1,51 +1,249 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Min portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Milkshakes, coffee, and Dubai chocolate treats at Velvet Sip Café.">
+  <title>Velvet Sip Café</title>
   <style>
+    :root {
+      --cream: #fff8ed;
+      --brown: #351c16;
+      --pink: #f5b5ad;
+      --gold: #d7a648;
+      --muted: #795e54;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #0f1020; color: #f2f2f7; line-height: 1.6; }
-    header { text-align: center; padding: 80px 20px 50px; background: linear-gradient(135deg, #4a3aff, #9b3aff); }
-    header h1 { margin: 0 0 10px; font-size: 2.6rem; }
-    header p { margin: 0; font-size: 1.2rem; opacity: 0.9; }
-    section { max-width: 800px; margin: 0 auto; padding: 50px 20px; }
-    h2 { color: #9b8cff; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-    .card { background: #1a1b33; padding: 20px; border-radius: 12px; }
-    .card h3 { margin-top: 0; }
-    a.knapp { display: inline-block; margin-top: 15px; padding: 12px 24px; background: #4a3aff; color: white; text-decoration: none; border-radius: 8px; }
-    a.knapp:hover { background: #6b5cff; }
-    footer { text-align: center; padding: 30px; opacity: 0.6; }
+
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    a { color: inherit; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 7%;
+      background: var(--cream);
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    nav { display: flex; gap: 24px; }
+
+    nav a {
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-size: .95rem;
+    }
+
+    nav a:hover { color: #a95748; }
+
+    .hero {
+      min-height: 490px;
+      display: grid;
+      place-items: center;
+      padding: 70px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 75% 30%, #f8d7b6 0 10%, transparent 10.5%),
+        radial-gradient(circle at 20% 85%, #f2c5bd 0 12%, transparent 12.5%),
+        linear-gradient(135deg, #f8d9c2, #f5b5ad 55%, #e9c27b);
+    }
+
+    .hero-content { max-width: 700px; }
+
+    .eyebrow {
+      font: bold .8rem Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 15px 0; font-size: clamp(2.8rem, 8vw, 5.5rem); }
+
+    .hero p {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font: 1.1rem/1.6 Arial, sans-serif;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 30px;
+      color: white;
+      background: var(--brown);
+      font: bold .95rem Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { background: #684035; }
+
+    section { padding: 65px 7%; }
+
+    .section-heading { margin: 0 0 12px; text-align: center; font-size: 2.4rem; }
+
+    .intro {
+      margin: 0 auto 35px;
+      max-width: 600px;
+      color: var(--muted);
+      text-align: center;
+      font: 1rem/1.6 Arial, sans-serif;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .item {
+      padding: 24px;
+      border: 1px solid #ead8c7;
+      border-radius: 18px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 8px 22px #351c1610;
+    }
+
+    .item-icon { font-size: 3rem; }
+
+    .item h3 { margin: 12px 0 8px; font-size: 1.35rem; }
+
+    .item p {
+      min-height: 48px;
+      color: var(--muted);
+      font: .9rem/1.5 Arial, sans-serif;
+    }
+
+    .price { color: #9c5e28; font-weight: bold; }
+
+    .about {
+      background: #f4e3d1;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font: 1rem/1.8 Arial, sans-serif;
+    }
+
+    .contact { text-align: center; }
+
+    .contact p {
+      color: var(--muted);
+      font: 1rem/1.7 Arial, sans-serif;
+    }
+
+    footer {
+      padding: 22px;
+      color: #fff8ed;
+      background: var(--brown);
+      text-align: center;
+      font: .85rem Arial, sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column; }
+      nav { flex-wrap: wrap; justify-content: center; gap: 14px; }
+      section { padding: 50px 6%; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Hej, jag bygger hemsidor</h1>
-    <p>Enkla, snygga och billiga hemsidor för småföretag och föreningar</p>
+    <a class="logo" href="#home">🍫 Velvet Sip Café</a>
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#about">Our Café</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <section>
-    <h2>Om mig</h2>
-    <p>Jag är en nybörjare som älskar att bygga hemsidor. Jag lär mig nya saker varje vecka och gör mitt bästa för varje kund.</p>
-  </section>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">A little sweetness in every sip</div>
+        <h1>Made for your cravings.</h1>
+        <p>Handcrafted milkshakes, cozy coffee, and irresistible Dubai chocolate treats.</p>
+        <a class="button" href="#menu">Explore the menu</a>
+      </div>
+    </section>
 
-  <section>
-    <h2>Vad jag kan göra</h2>
-    <div class="cards">
-      <div class="card"><h3>Enkel hemsida</h3><p>En snygg sida som fungerar på både mobil och dator.</p></div>
-      <div class="card"><h3>Portfolio</h3><p>Visa upp dig själv eller ditt företag.</p></div>
-      <div class="card"><h3>Förening</h3><p>Sida med info, kontakt och nyheter.</p></div>
-    </div>
-  </section>
+    <section id="menu">
+      <h2 class="section-heading">Our Favorites</h2>
+      <p class="intro">Treat yourself to something delicious, made fresh just for you.</p>
 
-  <section>
-    <h2>Kontakt</h2>
-    <p>Vill du ha en hemsida? Hör av dig!</p>
-    <a class="knapp" href="bulbulshardwork@gmail.com">Skicka e-post</a>
-  </section>
+      <div class="menu-grid">
+        <article class="item">
+          <div class="item-icon" aria-hidden="true">🥤</div>
+          <h3>Classic Chocolate Shake</h3>
+          <p>Rich chocolate blended with creamy ice cream.</p>
+          <div class="price">$5.50</div>
+        </article>
 
-  <footer>© 2026 Min portfolio</footer>
+        <article class="item">
+          <div class="item-icon" aria-hidden="true">🍓</div>
+          <h3>Strawberry Dream</h3>
+          <p>Sweet strawberries, vanilla ice cream, and whipped cream.</p>
+          <div class="price">$5.50</div>
+        </article>
+
+        <article class="item">
+          <div class="item-icon" aria-hidden="true">🍫</div>
+          <h3>Dubai Chocolate Bar</h3>
+          <p>Chocolate filled with crunchy pistachio and crispy pastry.</p>
+          <div class="price">$7.00</div>
+        </article>
+
+        <article class="item">
+          <div class="item-icon" aria-hidden="true">✨</div>
+          <h3>Dubai Chocolate Shake</h3>
+          <p>A chocolate shake topped with pistachio crunch and chocolate drizzle.</p>
+          <div class="price">$7.50</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-heading">A cozy place to treat yourself</h2>
+      <p>
+        At Velvet Sip Café, we make feel-good drinks and desserts with lots of care.
+        Stop by for a sweet break, meet a friend, or find your new favorite shake.
+      </p>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-heading">Say hello</h2>
+      <p>Questions, custom orders, or just want to talk treats?</p>
+      <!-- Replace YOUR_EMAIL@example.com with your complete email address. -->
+      <a class="button" href="mailto:YOUR_EMAIL@example.com">Email the café</a>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Velvet Sip Café · Made with love and chocolate
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
