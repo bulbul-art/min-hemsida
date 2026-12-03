@@ -93,10 +93,33 @@
     function updateGoal(){const amount=Math.max(0,Math.min(Number(insamlatBelopp)||0,malBelopp));document.getElementById("collected-label").textContent=amount.toLocaleString("sv-SE");document.getElementById("progress-fill").style.width=`${amount/malBelopp*100}%`;document.getElementById("progress-track").setAttribute("aria-valuenow",amount);}
     document.getElementById("order-form").addEventListener("submit",(event)=>{event.preventDefault();if(!varukorg.length){alert("Varukorgen är tom. Lägg till minst en kaklåda först.");return;}const name=document.getElementById("customer-name").value.trim();const contact=document.getElementById("customer-contact").value.trim();const message=document.getElementById("customer-message").value.trim();const lines=varukorg.map((item)=>`${item.name}${item.details?` (${item.details})`:""} x ${item.antal} – ${formatKr(item.price*item.antal)}`);const total=varukorg.reduce((sum,item)=>sum+item.price*item.antal,0);const subject=encodeURIComponent(`Kakbeställning från ${name} – EE25A`);const body=encodeURIComponent(`Hej EE25A!\n\nJag vill beställa:\n${lines.join("\n")}\n\nTotalt: ${formatKr(total)}\n\nNamn: ${name}\nKontakt: ${contact}\nMeddelande: ${message||"Inget"}\n\nHälsningar, ${name}`);window.location.href=`mailto:bulbulshardwork@gmail.com?subject=${subject}&body=${body}`;});
 
-   <a class="support-launcher"
-   href="mailto:bulbulshardwork@gmail.com?subject=Fråga%20om%20kakbeställning">
-  💬 Kak kundservice
-</a>
+document.getElementById("chat-form").addEventListener("submit", async (event)=>{
+  event.preventDefault();
+  const input=document.getElementById("chat-input");
+  const question=input.value.trim();
+  if(!question)return;
+
+  addChatMessage(question,"user");
+  input.value="";
+  addChatMessage("AI:n svarar snart…","bot");
+
+  try{
+    const response=await fetch("https://noisy-tree-13e3.bulbulshardwork.workers.dev/",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:question})
+    });
+
+    if(!response.ok)throw new Error("Worker-svar gav felkod");
+    const data=await response.json();
+    const reply=data.reply || data.answer || data.error || "Jag kunde inte svara just nu.";
+    chatMessages.lastElementChild.remove();
+    addChatMessage(reply,"bot");
+  }catch(error){
+    chatMessages.lastElementChild.remove();
+    addChatMessage("AI-tjänsten svarar inte just nu. Försök igen senare.","bot");
+  }
+});
     const supportPanel=document.getElementById("support-panel");
     const launcher=document.getElementById("support-launcher");
     const chatMessages=document.getElementById("chat-messages");
