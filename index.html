@@ -3,14 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Min hemsida</title>
+  <title>Min portfolio</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; padding: 60px 20px; background: #f4f4f8; }
-    h1 { color: #4a3aff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #0f1020; color: #f2f2f7; line-height: 1.6; }
+    header { text-align: center; padding: 80px 20px 50px; background: linear-gradient(135deg, #4a3aff, #9b3aff); }
+    header h1 { margin: 0 0 10px; font-size: 2.6rem; }
+    header p { margin: 0; font-size: 1.2rem; opacity: 0.9; }
+    section { max-width: 800px; margin: 0 auto; padding: 50px 20px; }
+    h2 { color: #9b8cff; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: #1a1b33; padding: 20px; border-radius: 12px; }
+    .card h3 { margin-top: 0; }
+    a.knapp { display: inline-block; margin-top: 15px; padding: 12px 24px; background: #4a3aff; color: white; text-decoration: none; border-radius: 8px; }
+    a.knapp:hover { background: #6b5cff; }
+    footer { text-align: center; padding: 30px; opacity: 0.6; }
   </style>
 </head>
 <body>
-  <h1>Hej! Det här är min första hemsida</h1>
-  <p>Jag lär mig att bygga hemsidor.</p>
+  <header>
+    <h1>Hej, jag bygger hemsidor</h1>
+    <p>Enkla, snygga och billiga hemsidor för småföretag och föreningar</p>
+  </header>
+
+  <section>
+    <h2>Om mig</h2>
+    <p>Jag är en nybörjare som älskar att bygga hemsidor. Jag lär mig nya saker varje vecka och gör mitt bästa för varje kund.</p>
+  </section>
+
+  <section>
+    <h2>Vad jag kan göra</h2>
+    <div class="cards">
+      <div class="card"><h3>Enkel hemsida</h3><p>En snygg sida som fungerar på både mobil och dator.</p></div>
+      <div class="card"><h3>Portfolio</h3><p>Visa upp dig själv eller ditt företag.</p></div>
+      <div class="card"><h3>Förening</h3><p>Sida med info, kontakt och nyheter.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Kontakt</h2>
+    <p>Vill du ha en hemsida? Hör av dig!</p>
+    <a class="knapp" href="mailto:din@epost.se">Skicka e-post</a>
+  </section>
+
+  <footer>© 2026 Min portfolio</footer>
 </body>
 </html>
