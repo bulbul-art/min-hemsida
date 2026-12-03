@@ -1,249 +1,715 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Milkshakes, coffee, and Dubai chocolate treats at Velvet Sip Café.">
-  <title>Velvet Sip Café</title>
+  <meta name="description" content="Köp kaklådor från EE25A och hjälp oss samla in pengar till studentflaket!">
+  <title>EE25A | Kakförsäljning till studentflaket</title>
   <style>
     :root {
-      --cream: #fff8ed;
-      --brown: #351c16;
-      --pink: #f5b5ad;
-      --gold: #d7a648;
-      --muted: #795e54;
+      --cream: #fffaf0;
+      --paper: #fffefb;
+      --ink: #292518;
+      --muted: #716b5e;
+      --orange: #e87642;
+      --orange-dark: #bf5428;
+      --yellow: #f5ca68;
+      --green: #56745a;
+      --line: #eee5d5;
+      --shadow: 0 16px 40px rgba(54, 43, 21, .09);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      color: var(--brown);
+      color: var(--ink);
       background: var(--cream);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     a { color: inherit; }
 
+    .announcement {
+      padding: 10px 16px;
+      color: white;
+      background: var(--green);
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
     header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 18px 7%;
-      background: var(--cream);
+      padding: 16px max(6%, calc((100% - 1160px) / 2));
+      background: rgba(255, 250, 240, .95);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
     }
 
-    .logo {
-      font-size: 1.35rem;
-      font-weight: bold;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 900;
       text-decoration: none;
+      letter-spacing: -.04em;
     }
 
-    nav { display: flex; gap: 24px; }
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--yellow);
+      font-size: 1.35rem;
+    }
+
+    nav { display: flex; align-items: center; gap: 24px; }
 
     nav a {
+      font-size: .94rem;
+      font-weight: 700;
       text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: .95rem;
     }
 
-    nav a:hover { color: #a95748; }
+    nav a:hover { color: var(--orange-dark); }
 
-    .hero {
-      min-height: 490px;
-      display: grid;
-      place-items: center;
-      padding: 70px 20px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 75% 30%, #f8d7b6 0 10%, transparent 10.5%),
-        radial-gradient(circle at 20% 85%, #f2c5bd 0 12%, transparent 12.5%),
-        linear-gradient(135deg, #f8d9c2, #f5b5ad 55%, #e9c27b);
-    }
-
-    .hero-content { max-width: 700px; }
-
-    .eyebrow {
-      font: bold .8rem Arial, sans-serif;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h1 { margin: 15px 0; font-size: clamp(2.8rem, 8vw, 5.5rem); }
-
-    .hero p {
-      max-width: 520px;
-      margin: 0 auto 28px;
-      font: 1.1rem/1.6 Arial, sans-serif;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 13px 22px;
+    .cart-button, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
       border: 0;
-      border-radius: 30px;
+      border-radius: 999px;
       color: white;
-      background: var(--brown);
-      font: bold .95rem Arial, sans-serif;
+      background: var(--orange);
+      font: inherit;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
     }
 
-    .button:hover { background: #684035; }
-
-    section { padding: 65px 7%; }
-
-    .section-heading { margin: 0 0 12px; text-align: center; font-size: 2.4rem; }
-
-    .intro {
-      margin: 0 auto 35px;
-      max-width: 600px;
-      color: var(--muted);
-      text-align: center;
-      font: 1rem/1.6 Arial, sans-serif;
+    .cart-button:hover, .button:hover {
+      transform: translateY(-2px);
+      background: var(--orange-dark);
     }
 
-    .menu-grid {
+    .button.secondary {
+      color: var(--ink);
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .button.secondary:hover { background: #fff4dc; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 6% 75px;
+      background:
+        radial-gradient(ellipse at 88% 18%, #f6d884 0 7%, transparent 7.5%),
+        radial-gradient(ellipse at 8% 95%, #efb78e 0 10%, transparent 10.5%),
+        linear-gradient(135deg, #fff1d2, #f8d8ae 58%, #f3c1a0);
+    }
+
+    .hero-inner {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      max-width: 1100px;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 42px;
+      max-width: 1160px;
       margin: auto;
     }
 
-    .item {
-      padding: 24px;
-      border: 1px solid #ead8c7;
-      border-radius: 18px;
-      background: white;
-      text-align: center;
-      box-shadow: 0 8px 22px #351c1610;
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
 
-    .item-icon { font-size: 3rem; }
-
-    .item h3 { margin: 12px 0 8px; font-size: 1.35rem; }
-
-    .item p {
-      min-height: 48px;
-      color: var(--muted);
-      font: .9rem/1.5 Arial, sans-serif;
-    }
-
-    .price { color: #9c5e28; font-weight: bold; }
-
-    .about {
-      background: #f4e3d1;
-      text-align: center;
-    }
-
-    .about p {
+    h1 {
       max-width: 700px;
-      margin: 18px auto 0;
-      color: var(--muted);
-      font: 1rem/1.8 Arial, sans-serif;
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      line-height: .98;
+      letter-spacing: -.055em;
     }
 
-    .contact { text-align: center; }
+    h1 span { color: var(--orange-dark); }
 
-    .contact p {
-      color: var(--muted);
-      font: 1rem/1.7 Arial, sans-serif;
+    .hero p {
+      max-width: 580px;
+      margin: 0 0 26px;
+      color: #514638;
+      font-size: 1.08rem;
+      line-height: 1.7;
     }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .cookie-art {
+      display: grid;
+      min-height: 310px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 34px;
+      background: rgba(255,255,255,.38);
+      box-shadow: var(--shadow);
+      font-size: clamp(7rem, 18vw, 12rem);
+      transform: rotate(2deg);
+    }
+
+    section { padding: 76px 6%; }
+
+    .section-inner { max-width: 1160px; margin: auto; }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      letter-spacing: -.04em;
+      text-align: center;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product {
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .product-art {
+      display: grid;
+      min-height: 150px;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: #fff3d9;
+      font-size: 4.5rem;
+    }
+
+    .product:nth-child(2) .product-art { background: #f8e6d9; }
+    .product:nth-child(3) .product-art { background: #e9eee2; }
+
+    .tag {
+      align-self: flex-start;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #72511b;
+      background: #fff0c8;
+      font-size: .73rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .product h3 {
+      margin: 13px 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+    }
+
+    .product p {
+      flex: 1;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.6;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price { font-size: 1.45rem; font-weight: 900; }
+    .price small { font-size: .75rem; font-weight: 600; }
+
+    .add-button {
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--ink);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .add-button:hover { background: var(--green); }
+
+    .fundraiser { background: #f1eddf; }
+
+    .fundraiser-card {
+      max-width: 850px;
+      margin: auto;
+      padding: clamp(24px, 5vw, 46px);
+      border: 1px solid #e5ddc8;
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .fundraiser-card h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+    }
+
+    .fundraiser-card > p {
+      max-width: 600px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eee8dc;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      transition: width .5s ease;
+    }
+
+    .progress-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .order-section { background: var(--cream); }
+
+    .order-box {
+      max-width: 780px;
+      margin: auto;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .order-box h3 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+    }
+
+    .empty-cart { color: var(--muted); line-height: 1.6; }
+
+    .cart-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-row button {
+      margin-left: 8px;
+      border: 0;
+      color: var(--orange-dark);
+      background: transparent;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .order-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .order-form label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .order-form input, .order-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ded5c7;
+      border-radius: 10px;
+      color: var(--ink);
+      background: #fffdfa;
+      font: inherit;
+    }
+
+    .order-form .wide { grid-column: 1 / -1; }
+
+    .order-form textarea { min-height: 80px; resize: vertical; }
+
+    .order-help {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .contact {
+      padding: 44px 6%;
+      color: white;
+      background: var(--green);
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+    }
+
+    .contact p { margin: 0 0 15px; color: #edf2e8; }
+
+    .contact a { color: white; font-weight: 800; }
 
     footer {
-      padding: 22px;
-      color: #fff8ed;
-      background: var(--brown);
+      padding: 20px;
+      color: #d7d0c0;
+      background: #28271f;
+      font-size: .85rem;
       text-align: center;
-      font: .85rem Arial, sans-serif;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .cookie-art { min-height: 210px; }
+      .products { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 600px) {
-      header { flex-direction: column; }
-      nav { flex-wrap: wrap; justify-content: center; gap: 14px; }
-      section { padding: 50px 6%; }
+      header { padding: 12px 5%; }
+      nav { gap: 12px; }
+      nav a { font-size: .82rem; }
+      .brand { font-size: 1rem; }
+      .brand-mark { width: 34px; height: 34px; }
+      .cart-button { padding: 10px 12px; font-size: .85rem; }
+      .hero { padding: 58px 6%; }
+      section { padding: 56px 6%; }
+      .products { grid-template-columns: 1fr; }
+      .order-form { grid-template-columns: 1fr; }
+      .order-form .wide { grid-column: auto; }
+      .progress-label { font-size: .8rem; }
     }
   </style>
 </head>
 <body>
+  <div class="announcement">🍪 Kakor med ett mål – hjälp EE25A till studentflaket!</div>
+
   <header>
-    <a class="logo" href="#home">🍫 Velvet Sip Café</a>
-    <nav aria-label="Main navigation">
-      <a href="#menu">Menu</a>
-      <a href="#about">Our Café</a>
-      <a href="#contact">Contact</a>
+    <a class="brand" href="#hem" aria-label="EE25A startsida">
+      <span class="brand-mark" aria-hidden="true">🍪</span>
+      EE25A
+    </a>
+    <nav aria-label="Huvudmeny">
+      <a href="#kakor">Våra kakor</a>
+      <a href="#mal">Vårt mål</a>
+      <a href="#bestall">Beställ</a>
     </nav>
+    <a class="cart-button" href="#bestall">🛒 Varukorg <span id="cart-count">0</span></a>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">A little sweetness in every sip</div>
-        <h1>Made for your cravings.</h1>
-        <p>Handcrafted milkshakes, cozy coffee, and irresistible Dubai chocolate treats.</p>
-        <a class="button" href="#menu">Explore the menu</a>
+    <section class="hero" id="hem">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Bakade för studentminnen</span>
+          <h1>En kaklåda närmare <span>studentflaket!</span></h1>
+          <p>
+            Köp riktigt goda kakor från EE25A och hjälp oss samla in
+            <strong>25 000 kr</strong> till vårt studentfirande. En låda blir
+            något gott för dig – och ett steg närmare målet för oss!
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#kakor">Välj kaklåda 🍪</a>
+            <a class="button secondary" href="#mal">Se vårt mål</a>
+          </div>
+        </div>
+        <div class="cookie-art" role="img" aria-label="Kakor">🍪</div>
       </div>
     </section>
 
-    <section id="menu">
-      <h2 class="section-heading">Our Favorites</h2>
-      <p class="intro">Treat yourself to something delicious, made fresh just for you.</p>
+    <section id="kakor">
+      <div class="section-inner">
+        <h2 class="section-title">Välj din kaklåda</h2>
+        <p class="section-intro">
+          Tre goda val – och varje beställning hjälper oss närmare studentflaket.
+          Lägg till en eller flera lådor i varukorgen.
+        </p>
 
-      <div class="menu-grid">
-        <article class="item">
-          <div class="item-icon" aria-hidden="true">🥤</div>
-          <h3>Classic Chocolate Shake</h3>
-          <p>Rich chocolate blended with creamy ice cream.</p>
-          <div class="price">$5.50</div>
-        </article>
+        <div class="products">
+          <article class="product">
+            <div class="product-art" aria-hidden="true">🍪</div>
+            <span class="tag">En liten treat</span>
+            <h3>Klassiska favoriter</h3>
+            <p>En härlig låda med klassiska kakor att bjuda på eller njuta av själv.</p>
+            <div class="product-bottom">
+              <div class="price">99 kr <small>/ låda</small></div>
+              <button class="add-button" type="button" data-product="Klassiska favoriter" data-price="99">Lägg till</button>
+            </div>
+          </article>
 
-        <article class="item">
-          <div class="item-icon" aria-hidden="true">🍓</div>
-          <h3>Strawberry Dream</h3>
-          <p>Sweet strawberries, vanilla ice cream, and whipped cream.</p>
-          <div class="price">$5.50</div>
-        </article>
+          <article class="product">
+            <div class="product-art" aria-hidden="true">🍫</div>
+            <span class="tag">Bästsäljare</span>
+            <h3>Chokladdröm</h3>
+            <p>En generös kaklåda för dig som tycker att choklad alltid är en bra idé.</p>
+            <div class="product-bottom">
+              <div class="price">149 kr <small>/ låda</small></div>
+              <button class="add-button" type="button" data-product="Chokladdröm" data-price="149">Lägg till</button>
+            </div>
+          </article>
 
-        <article class="item">
-          <div class="item-icon" aria-hidden="true">🍫</div>
-          <h3>Dubai Chocolate Bar</h3>
-          <p>Chocolate filled with crunchy pistachio and crispy pastry.</p>
-          <div class="price">$7.00</div>
-        </article>
-
-        <article class="item">
-          <div class="item-icon" aria-hidden="true">✨</div>
-          <h3>Dubai Chocolate Shake</h3>
-          <p>A chocolate shake topped with pistachio crunch and chocolate drizzle.</p>
-          <div class="price">$7.50</div>
-        </article>
+          <article class="product">
+            <div class="product-art" aria-hidden="true">🎉</div>
+            <span class="tag">Extra festlig</span>
+            <h3>Studentmix</h3>
+            <p>Vår stora mixlåda – perfekt till fikabordet, festen eller hela familjen.</p>
+            <div class="product-bottom">
+              <div class="price">200 kr <small>/ låda</small></div>
+              <button class="add-button" type="button" data-product="Studentmix" data-price="200">Lägg till</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2 class="section-heading">A cozy place to treat yourself</h2>
-      <p>
-        At Velvet Sip Café, we make feel-good drinks and desserts with lots of care.
-        Stop by for a sweet break, meet a friend, or find your new favorite shake.
-      </p>
+    <section class="fundraiser" id="mal">
+      <div class="fundraiser-card">
+        <span class="eyebrow">Vi gör det tillsammans</span>
+        <h2>Hjälp oss nå 25 000 kr!</h2>
+        <p>
+          Varje kaklåda gör skillnad. Tack för att du stöttar EE25A och hjälper
+          oss skapa ett studentfirande att minnas.
+        </p>
+        <div class="progress-label">
+          <span>Insamlat: <span id="collected-label">0</span> kr</span>
+          <span>Mål: 25 000 kr</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Insamling till studentflaket"
+             aria-valuemin="0" aria-valuemax="25000" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-note">Vi uppdaterar summan när försäljningen går framåt. Tack för ditt stöd! 💛</p>
+      </div>
     </section>
 
-    <section class="contact" id="contact">
-      <h2 class="section-heading">Say hello</h2>
-      <p>Questions, custom orders, or just want to talk treats?</p>
-      <!-- Replace YOUR_EMAIL@example.com with your complete email address. -->
-    <a class="button" href="mailto:bulbulshardwork@gmail.com">Email the café</a>
+    <section class="order-section" id="bestall">
+      <div class="section-inner">
+        <h2 class="section-title">Din beställning</h2>
+        <p class="section-intro">Lägg till kakor och fyll i dina kontaktuppgifter för att beställa.</p>
+
+        <div class="order-box">
+          <h3>Varukorg</h3>
+          <div id="cart-content" class="empty-cart">Din varukorg är tom. Välj en kaklåda ovan!</div>
+          <div id="cart-total-area"></div>
+
+          <form id="order-form" class="order-form">
+            <label>
+              Ditt namn
+              <input id="customer-name" name="name" autocomplete="name" required>
+            </label>
+            <label>
+              Din e-post eller telefon
+              <input id="customer-contact" name="contact" required>
+            </label>
+            <label class="wide">
+              Meddelande (valfritt)
+              <textarea id="customer-message" name="message" placeholder="Skriv gärna om du har frågor eller önskemål."></textarea>
+            </label>
+            <div class="wide">
+              <button class="button" type="submit">Skicka beställning via e-post</button>
+            </div>
+          </form>
+          <p class="order-help">
+            Beställningen öppnas i ditt e-postprogram och skickas till
+            <a href="mailto:bulbulshardwork@gmail.com">bulbulshardwork@gmail.com</a>.
+            Kontrollera att e-postprogrammet öppnas och tryck sedan på Skicka.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Frågor om kakorna?</h2>
+      <p>Hör av dig – vi hjälper gärna till!</p>
+      <a href="mailto:bulbulshardwork@gmail.com">bulbulshardwork@gmail.com</a>
     </section>
   </main>
 
   <footer>
-    © <span id="year"></span> Velvet Sip Café · Made with love and chocolate
+    © <span id="year"></span> EE25A · Tack för att du hjälper oss mot studentflaket! 🍪
   </footer>
 
   <script>
+    // Ändra summan här när ni vill uppdatera insamlingen.
+    const insamlatBelopp = 0;
+    const malBelopp = 25000;
+    const varukorg = [];
+
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    function uppdateraInsamling() {
+      const belopp = Math.max(0, Math.min(insamlatBelopp, malBelopp));
+      const procent = (belopp / malBelopp) * 100;
+      document.getElementById("collected-label").textContent = belopp.toLocaleString("sv-SE");
+      document.getElementById("progress-fill").style.width = procent + "%";
+      document.querySelector(".progress-track").setAttribute("aria-valuenow", belopp);
+    }
+
+    function uppdateraVarukorg() {
+      const antal = varukorg.reduce((summa, vara) => summa + vara.antal, 0);
+      document.getElementById("cart-count").textContent = antal;
+
+      const cartContent = document.getElementById("cart-content");
+      const totalArea = document.getElementById("cart-total-area");
+
+      if (varukorg.length === 0) {
+        cartContent.className = "empty-cart";
+        cartContent.textContent = "Din varukorg är tom. Välj en kaklåda ovan!";
+        totalArea.innerHTML = "";
+        return;
+      }
+
+      cartContent.className = "cart-list";
+      cartContent.innerHTML = varukorg.map((vara, index) => `
+        <div class="cart-row">
+          <span>${vara.namn} × ${vara.antal}</span>
+          <span>
+            ${(vara.pris * vara.antal).toLocaleString("sv-SE")} kr
+            <button type="button" aria-label="Ta bort en ${vara.namn}" data-remove="${index}">Ta bort</button>
+          </span>
+        </div>
+      `).join("");
+
+      const total = varukorg.reduce((summa, vara) => summa + vara.pris * vara.antal, 0);
+      totalArea.innerHTML = `<div class="cart-total"><span>Totalt</span><span>${total.toLocaleString("sv-SE")} kr</span></div>`;
+
+      totalArea.querySelectorAll("[data-remove]").forEach((knapp) => {
+        knapp.addEventListener("click", () => {
+          const index = Number(knapp.dataset.remove);
+          varukorg[index].antal -= 1;
+          if (varukorg[index].antal <= 0) varukorg.splice(index, 1);
+          uppdateraVarukorg();
+        });
+      });
+    }
+
+    document.querySelectorAll(".add-button").forEach((knapp) => {
+      knapp.addEventListener("click", () => {
+        const namn = knapp.dataset.product;
+        const pris = Number(knapp.dataset.price);
+        const befintlig = varukorg.find((vara) => vara.namn === namn);
+
+        if (befintlig) {
+          befintlig.antal += 1;
+        } else {
+          varukorg.push({ namn, pris, antal: 1 });
+        }
+
+        uppdateraVarukorg();
+      });
+    });
+
+    document.getElementById("order-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (varukorg.length === 0) {
+        alert("Lägg till minst en kaklåda i varukorgen först.");
+        return;
+      }
+
+      const namn = document.getElementById("customer-name").value.trim();
+      const kontakt = document.getElementById("customer-contact").value.trim();
+      const meddelande = document.getElementById("customer-message").value.trim();
+      const rader = varukorg.map((vara) =>
+        `${vara.namn} x ${vara.antal} – ${vara.pris * vara.antal} kr`
+      );
+      const total = varukorg.reduce((summa, vara) => summa + vara.pris * vara.antal, 0);
+
+      const amne = encodeURIComponent(`Kakbeställning från ${namn} – EE25A`);
+      const text = encodeURIComponent(
+        `Hej EE25A!\n\nJag vill beställa:\n${rader.join("\n")}\n\nTotalt: ${total} kr\n\nNamn: ${namn}\nKontakt: ${kontakt}\nMeddelande: ${meddelande || "Inget"}\n\nHälsningar, ${namn}`
+      );
+
+      window.location.href = `mailto:bulbulshardwork@gmail.com?subject=${amne}&body=${text}`;
+    });
+
+    uppdateraInsamling();
+    uppdateraVarukorg();
   </script>
 </body>
 </html>
