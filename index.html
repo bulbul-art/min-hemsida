@@ -57,21 +57,20 @@
     .goal-card{max-width:850px;margin:auto;padding:40px;border-radius:28px;background:white;box-shadow:var(--shadow);text-align:center}
     .progress-track{height:20px;margin:25px 0;overflow:hidden;border-radius:999px;background:#eee7d9}
     .progress-bar{width:0;height:100%;background:var(--orange)}
-nav{display:none}
-    .menu-button{display:block}
-nav{
-  display:none;
-  position:absolute;
-  top:100%;
-  left:0;
-  width:100%;
-  padding:18px;
-  background:var(--paper);
-  border-bottom:1px solid var(--line);
-  flex-direction:column;
-  align-items:center;
-}
-nav.is-open{display:flex}
+      .menu-button{display:block}
+      nav{
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        padding:18px;
+        background:var(--paper);
+        border-bottom:1px solid var(--line);
+        flex-direction:column;
+        align-items:center;
+      }
+      nav.is-open{display:flex}
     .order-box{max-width:850px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:var(--shadow)}
     .cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
     .cart-empty{color:#77776d;text-align:center;padding:25px}
@@ -109,8 +108,7 @@ nav.is-open{display:flex}
     <button class="menu-button" id="menu-button" type="button" aria-label="Öppna meny" aria-expanded="false">Meny</button>
 <a class="cart-button" href="#bestall">🛒 <span id="cart-count">0</span></a>
     
-    <a class="cart-button" href="#bestall">🛒 <span id="cart-count">0</span></a>
-  </header>
+
 
   <main>
     <section class="hero" id="hem">
@@ -345,6 +343,11 @@ E-post: ${data.get("email")}
 const menuButton=document.getElementById("menu-button");
 const navigation=document.querySelector("header nav");
 
+
+    updateCart();
+  </script>
+</body>
+</html>
 menuButton.addEventListener("click",()=>{
   const isOpen=navigation.classList.toggle("is-open");
   menuButton.setAttribute("aria-expanded",String(isOpen));
@@ -353,7 +356,3 @@ menuButton.addEventListener("click",()=>{
    });
 
     updateFlavourInfo();
-    updateCart();
-  </script>
-</body>
-</html>
