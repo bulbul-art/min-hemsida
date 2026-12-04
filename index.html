@@ -22,6 +22,16 @@
     .brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:var(--cream)}
     nav{display:flex;gap:22px;font-weight:700}
     .cart-button,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 17px;background:var(--orange);color:white;font-weight:800}
+.menu-button{
+  display:none;
+  border:0;
+  border-radius:999px;
+  padding:10px 14px;
+  background:var(--green);
+  color:white;
+  font-weight:800;
+}
+    
     .hero{padding:72px 6%;background:linear-gradient(135deg,#eddfc7,#f8f1df)}
     .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
     .eyebrow{color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
@@ -47,6 +57,21 @@
     .goal-card{max-width:850px;margin:auto;padding:40px;border-radius:28px;background:white;box-shadow:var(--shadow);text-align:center}
     .progress-track{height:20px;margin:25px 0;overflow:hidden;border-radius:999px;background:#eee7d9}
     .progress-bar{width:0;height:100%;background:var(--orange)}
+nav{display:none}
+    .menu-button{display:block}
+nav{
+  display:none;
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  padding:18px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  flex-direction:column;
+  align-items:center;
+}
+nav.is-open{display:flex}
     .order-box{max-width:850px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:var(--shadow)}
     .cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
     .cart-empty{color:#77776d;text-align:center;padding:25px}
@@ -81,6 +106,10 @@
       <a href="#storpack">Storpack</a>
       <a href="#mal">Vårt mål</a>
     </nav>
+
+    <button class="menu-button" id="menu-button" type="button" aria-label="Öppna meny" aria-expanded="false">Meny</button>
+<a class="cart-button" href="#bestall">🛒 <span id="cart-count">0</span></a>
+    
     <a class="cart-button" href="#bestall">🛒 <span id="cart-count">0</span></a>
   </header>
 
@@ -314,7 +343,15 @@ E-post: ${data.get("email")}
 
   window.location.href =
     `mailto:bulbulshardwork@gmail.com?subject=${subject}&body=${body}`;
+const menuButton=document.getElementById("menu-button");
+const navigation=document.querySelector("header nav");
+
+menuButton.addEventListener("click",()=>{
+  const isOpen=navigation.classList.toggle("is-open");
+  menuButton.setAttribute("aria-expanded",String(isOpen));
+  menuButton.textContent=isOpen?"Stäng":"Meny";
 });
+   });
 
     updateFlavourInfo();
     updateCart();
