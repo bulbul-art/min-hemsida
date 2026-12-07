@@ -18,7 +18,6 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -28,11 +27,7 @@
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
+    a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; }
     button { cursor: pointer; }
 
@@ -364,31 +359,18 @@
       margin: 24px auto 0;
       padding: 24px;
       border-radius: 20px;
-      background: var(--paper);
       color: var(--ink);
+      background: var(--paper);
       text-align: left;
     }
 
     .contact-form label { font-weight: 700; }
 
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-    }
-
-    .contact-form textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+    .contact-form textarea { min-height: 110px; }
 
     .contact-form .button {
       width: fit-content;
       margin: 8px auto 0;
-      background: var(--orange);
     }
 
     footer {
@@ -435,6 +417,7 @@
       .brand { gap: 6px; font-size: 1rem; }
       .brand-mark { width: 36px; height: 36px; }
       .header-actions { gap: 7px; }
+
       .cart-button, .menu-button {
         min-height: 42px;
         padding: 9px 12px;
@@ -478,6 +461,7 @@
       <a href="#smaker">Våra kakor</a>
       <a href="#storpack">Storpack</a>
       <a href="#mal">Vårt mål</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
 
     <div class="header-actions">
@@ -504,8 +488,8 @@
           <span class="eyebrow">Nybakat för studentminnen</span>
           <h1>Gott för dig.<br><em>Stort för oss.</em></h1>
           <p class="hero-copy">
-            Välj dina favoriter eller bygg ett eget storpack. Varje kaka är ett steg
-            närmare EE25A:s studentflak och målet på 25 000 kronor.
+            Välj dina favoriter eller bygg ett eget storpack. Varje kaka är ett
+            steg närmare EE25A:s studentflak och målet på 25 000 kronor.
           </p>
           <a class="button" href="#smaker">Utforska kakorna</a>
         </div>
@@ -531,12 +515,15 @@
         <span class="eyebrow">Tre smaker · Ett storpack</span>
         <h2>Bygg ditt eget storpack</h2>
         <p>Välj exakt tre av våra kakfavoriter för 200 kr.</p>
+
         <div class="flavour-grid" id="flavour-grid"></div>
+
         <p>
           <strong id="selection-count" aria-live="polite">
             Valda smaker: 0 av 3
           </strong>
         </p>
+
         <button class="button" id="add-custom-pack" type="button">
           Lägg storpack i varukorgen
         </button>
@@ -551,7 +538,8 @@
         <span class="eyebrow">Vi gör det tillsammans</span>
         <h2>Hjälp oss nå 25 000 kr!</h2>
         <p>
-          <strong><span id="collected-label">0</span> kr</strong> av 25 000 kr
+          <strong><span id="collected-label">0</span> kr</strong>
+          av 25 000 kr
         </p>
 
         <div
@@ -647,9 +635,7 @@
           required
         ></textarea>
 
-        <button class="button" type="submit">
-          Öppna mejl till oss
-        </button>
+        <button class="button" type="submit">Öppna mejl till oss</button>
       </form>
     </section>
   </main>
@@ -755,11 +741,7 @@
 
           <div class="cart-item-actions">
             <strong>${item.pris * item.antal} kr</strong>
-
-            <div
-              class="quantity-control"
-              aria-label="Ändra antal ${item.namn}"
-            >
+            <div class="quantity-control" aria-label="Ändra antal ${item.namn}">
               <button
                 class="quantity-button"
                 type="button"
@@ -767,11 +749,7 @@
                 data-index="${index}"
                 aria-label="Minska antal ${item.namn}"
               >−</button>
-
-              <span class="quantity-value" aria-live="polite">
-                ${item.antal}
-              </span>
-
+              <span class="quantity-value" aria-live="polite">${item.antal}</span>
               <button
                 class="quantity-button"
                 type="button"
@@ -844,10 +822,7 @@
         return;
       }
 
-      const picks = [...valdaSmaker].map(
-        index => kakor[index].namn
-      );
-
+      const picks = [...valdaSmaker].map(index => kakor[index].namn);
       addToCart("Storpack", 200, picks.join(", "));
     });
 
@@ -869,10 +844,7 @@
       updateCart();
     });
 
-    const amount = Math.max(
-      0,
-      Math.min(insamlatBelopp, malBelopp)
-    );
+    const amount = Math.max(0, Math.min(insamlatBelopp, malBelopp));
 
     document.getElementById("collected-label").textContent =
       amount.toLocaleString("sv-SE");
@@ -880,8 +852,7 @@
     document.getElementById("progress-bar").style.width =
       `${amount / malBelopp * 100}%`;
 
-    document
-      .querySelector('[role="progressbar"]')
+    document.querySelector('[role="progressbar"]')
       .setAttribute("aria-valuenow", amount);
 
     document.getElementById("order-form").addEventListener("submit", event => {
@@ -893,7 +864,6 @@
       }
 
       const data = new FormData(event.currentTarget);
-
       const list = varukorg.map(item =>
         `${item.antal}× ${item.namn}${item.detaljer ? ` — ${item.detaljer}` : ""}`
       ).join("\n");
@@ -904,7 +874,6 @@
       );
 
       const subject = encodeURIComponent("Ny kakbeställning");
-
       const body = encodeURIComponent(
         `Hej!\n\nJag vill beställa:\n${list}\n\n` +
         `Totalt: ${total} kr\n\n` +
@@ -921,13 +890,11 @@
       event.preventDefault();
 
       const data = new FormData(event.currentTarget);
-
       const name = String(data.get("name")).trim();
       const email = String(data.get("email")).trim();
       const message = String(data.get("message")).trim();
 
       const subject = encodeURIComponent("Fråga till EE25A Kakbod");
-
       const body = encodeURIComponent(
         `Hej!\n\n` +
         `Jag heter ${name}.\n` +
