@@ -3,94 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffdf8">
   <title>EE25A Kakbod</title>
   <style>
-    :root{
-      --cream:#f7f0df;--paper:#fffdf8;--ink:#25251f;
-      --orange:#e96d43;--green:#4f6950;--line:#e6ddcc;
-      --shadow:0 18px 45px rgba(55,41,22,.12);
+    :root {
+      --cream: #f7f0df;
+      --paper: #fffdf8;
+      --ink: #25251f;
+      --muted: #68695f;
+      --orange: #e96d43;
+      --green: #4f6950;
+      --line: #e6ddcc;
+      --shadow: 0 18px 45px rgba(55, 41, 22, .12);
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream)}
-    a{text-decoration:none;color:inherit}
-    button,input{font:inherit}
-    button{cursor:pointer}
-    .announcement{padding:10px;background:var(--green);color:white;text-align:center;font-weight:700}
-    header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 5%;background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:9px;font-size:1.15rem;font-weight:900}
-    .brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:50%;background:var(--cream)}
-    nav{display:flex;gap:22px;font-weight:700}
-    .cart-button,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 17px;background:var(--orange);color:white;font-weight:800}
-.menu-button{
-  display:none;
-  border:0;
-  border-radius:999px;
-  padding:10px 14px;
-  background:var(--green);
-  color:white;
-  font-weight:800;
-}
-    
-    .hero{padding:72px 6%;background:linear-gradient(135deg,#eddfc7,#f8f1df)}
-    .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
-    .eyebrow{color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
-    h1{font-size:clamp(3rem,7vw,5.8rem);line-height:.95;margin:18px 0}
-    h1 em{color:var(--orange);font-style:normal}
-    .hero-copy{max-width:600px;color:#66675e;font-size:1.08rem;line-height:1.7}
-    .hero-picture{min-height:440px;border-radius:32px;background:radial-gradient(circle at 35% 35%,#fff 0 8px,transparent 9px),linear-gradient(135deg,#d3a66d,#f2dfb5);box-shadow:var(--shadow);display:grid;place-items:center;font-size:9rem}
-    section{scroll-margin-top:90px}
-    .catalog,.choice-section,.goal,.order-section{padding:70px 6%}
-    .wrap{max-width:1180px;margin:auto}
-    .section-heading{text-align:center;margin:0 0 12px;font-size:clamp(2.2rem,5vw,3.5rem)}
-    .section-lead{text-align:center;color:#77776d;margin-bottom:35px}
-    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .product{display:flex;flex-direction:column;padding:19px;border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 8px 24px rgba(55,41,22,.05)}
-    .product-art{height:150px;border-radius:16px;display:grid;place-items:center;background:#f2ead7;font-size:5.5rem;margin-bottom:12px}
-    .product h3{margin:8px 0}
-    .product p{color:#77776d;line-height:1.5;flex-grow:1}
-    .price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-    .bulk-section{padding:70px 6%;background:#eee6d8}
-    .bulk-box{max-width:900px;margin:auto;padding:40px;border-radius:28px;background:var(--paper);box-shadow:var(--shadow);text-align:center}
-    .flavour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0;text-align:left}
-    .flavour-option label{display:block;padding:13px;border:1px solid var(--line);border-radius:12px;background:white}
-    .goal-card{max-width:850px;margin:auto;padding:40px;border-radius:28px;background:white;box-shadow:var(--shadow);text-align:center}
-    .progress-track{height:20px;margin:25px 0;overflow:hidden;border-radius:999px;background:#eee7d9}
-    .progress-bar{width:0;height:100%;background:var(--orange)}
-      .menu-button{display:block}
-      nav{
-        display:none;
-        position:absolute;
-        top:100%;
-        left:0;
-        width:100%;
-        padding:18px;
-        background:var(--paper);
-        border-bottom:1px solid var(--line);
-        flex-direction:column;
-        align-items:center;
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #2862ae; outline-offset: 3px; }
+
+    .announcement {
+      padding: 10px 16px;
+      color: white;
+      background: var(--green);
+      text-align: center;
+      font-weight: 700;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 5%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 248, .97);
+    }
+    .brand {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+    header nav { display: flex; align-items: center; gap: 22px; font-weight: 700; }
+    header nav a:hover { color: var(--orange); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .cart-button, .button, .menu-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 17px;
+      color: white;
+      font-weight: 800;
+    }
+    .cart-button, .button { background: var(--orange); }
+    .button:hover, .cart-button:hover { background: #d65b34; }
+    .menu-button { display: none; background: var(--green); }
+
+    .hero { padding: 72px 6%; background: linear-gradient(135deg, #eddfc7, #f8f1df); }
+    .hero-inner {
+      display: grid;
+      max-width: 1180px;
+      margin: auto;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 45px;
+      align-items: center;
+    }
+    .eyebrow { color: var(--green); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 18px 0; font-size: clamp(3rem, 7vw, 5.8rem); line-height: .98; }
+    h1 em { color: var(--orange); font-style: normal; }
+    .hero-copy { max-width: 600px; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+    .hero-picture {
+      display: grid;
+      min-height: 400px;
+      place-items: center;
+      border-radius: 32px;
+      background: radial-gradient(circle at 35% 35%, #fff 0 8px, transparent 9px), linear-gradient(135deg, #d3a66d, #f2dfb5);
+      box-shadow: var(--shadow);
+      font-size: clamp(7rem, 18vw, 12rem);
+    }
+    section { scroll-margin-top: 90px; }
+    .catalog, .goal, .order-section { padding: 70px 6%; }
+    .wrap { max-width: 1180px; margin: auto; }
+    .section-heading { margin: 0 0 12px; text-align: center; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+    .section-lead { margin-bottom: 35px; color: var(--muted); text-align: center; }
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .product {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(55, 41, 22, .05);
+    }
+    .product-art {
+      display: grid;
+      height: 150px;
+      margin-bottom: 12px;
+      place-items: center;
+      border-radius: 16px;
+      background: #f2ead7;
+      font-size: 5.5rem;
+    }
+    .product h3 { margin: 8px 0; }
+    .product p { flex-grow: 1; color: var(--muted); line-height: 1.5; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+
+    .bulk-section { padding: 70px 6%; background: #eee6d8; }
+    .bulk-box, .goal-card, .order-box {
+      max-width: 900px;
+      margin: auto;
+      padding: 36px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .bulk-box, .goal-card { text-align: center; }
+    .flavour-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 25px 0; text-align: left; }
+    .flavour-option label { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .flavour-option input { width: auto; margin: 0; }
+    .secondary-button { margin-left: 8px; background: var(--green); }
+    .progress-track { height: 20px; margin: 25px 0; overflow: hidden; border-radius: 999px; background: #eee7d9; }
+    .progress-bar { width: 0; height: 100%; background: var(--orange); transition: width .3s ease; }
+    .order-box { max-width: 850px; }
+    .cart-item { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-item-actions { text-align: right; }
+    .remove-button { margin-top: 6px; border: 0; padding: 5px 0; color: #9c321c; background: transparent; text-decoration: underline; }
+    .cart-empty { padding: 25px; color: var(--muted); text-align: center; }
+    form { display: grid; gap: 12px; margin-top: 20px; }
+    input, textarea { width: 100%; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    textarea { min-height: 90px; resize: vertical; }
+    .contact { padding: 70px 6%; color: white; background: var(--green); text-align: center; }
+    .contact a { display: inline-block; margin-top: 12px; padding: 13px 20px; border-radius: 999px; color: var(--green); background: white; font-weight: 900; }
+    footer { padding: 20px; color: white; background: #30382f; text-align: center; }
+
+    @media (max-width: 850px) {
+      header { gap: 10px; padding-right: 4%; padding-left: 4%; }
+      .menu-button { display: inline-flex; }
+      header nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 4% 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: 0 12px 18px rgba(55, 41, 22, .08);
       }
-      nav.is-open{display:flex}
-    .order-box{max-width:850px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:24px;background:white;box-shadow:var(--shadow)}
-    .cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-    .cart-empty{color:#77776d;text-align:center;padding:25px}
-    form{display:grid;gap:12px;margin-top:20px}
-    input,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px}
-    textarea{min-height:90px;resize:vertical}
-    .contact{padding:70px 6%;background:var(--green);color:white;text-align:center}
-    .contact a{display:inline-block;margin-top:12px;padding:13px 20px;border-radius:999px;background:white;color:var(--green);font-weight:900}
-    footer{padding:20px;text-align:center;background:#30382f;color:white}
-      nav{display:none}
-      .hero-inner{grid-template-columns:1fr}
-      .hero-picture{min-height:300px}
-      .products{grid-template-columns:repeat(2,1fr)}
-      .flavour-grid{grid-template-columns:repeat(2,1fr)}
+      header nav.is-open { display: flex; }
+      header nav a { padding: 13px 8px; }
+      .hero-inner { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .hero-picture { min-height: 300px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flavour-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media(max-width:560px){
-      header{padding:10px 4%}
-      .hero,.catalog,.choice-section,.bulk-section,.goal,.order-section,.contact{padding:45px 4%}
-      .products,.flavour-grid{grid-template-columns:1fr}
-      .bulk-box,.goal-card,.order-box{padding:22px}
+    @media (max-width: 600px) {
+      .announcement { font-size: .9rem; }
+      .brand { gap: 6px; font-size: 1rem; }
+      .brand-mark { width: 36px; height: 36px; }
+      .header-actions { gap: 7px; }
+      .cart-button, .menu-button { min-height: 42px; padding: 9px 12px; }
+      .hero, .catalog, .bulk-section, .goal, .order-section, .contact { padding: 48px 4%; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-picture { min-height: 220px; }
+      .products, .flavour-grid { grid-template-columns: 1fr; }
+      .bulk-box, .goal-card, .order-box { padding: 22px; }
+      .price-row { align-items: flex-start; }
+      .secondary-button { margin: 10px 0 0; }
+      .cart-item { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -98,17 +212,17 @@
   <div class="announcement">EE25A säljer kakor till studentflaket · Målet är 25 000 kr</div>
 
   <header>
-    <a class="brand" href="#hem"><span class="brand-mark">🍪</span>EE25A Kakbod</a>
-    <nav>
+    <a class="brand" href="#hem"><span class="brand-mark" aria-hidden="true">🍪</span><span>EE25A Kakbod</span></a>
+    <nav id="site-navigation" aria-label="Huvudmeny">
       <a href="#smaker">Våra kakor</a>
       <a href="#storpack">Storpack</a>
       <a href="#mal">Vårt mål</a>
     </nav>
-
-    <button class="menu-button" id="menu-button" type="button" aria-label="Öppna meny" aria-expanded="false">Meny</button>
-<a class="cart-button" href="#bestall">🛒 <span id="cart-count">0</span></a>
-    
-
+    <div class="header-actions">
+      <button class="menu-button" id="menu-button" type="button" aria-controls="site-navigation" aria-expanded="false">Meny</button>
+      <a class="cart-button" href="#bestall" aria-label="Gå till varukorgen, 0 varor">🛒 <span id="cart-count">0</span></a>
+    </div>
+  </header>
 
   <main>
     <section class="hero" id="hem">
@@ -119,7 +233,7 @@
           <p class="hero-copy">Välj dina favoriter eller bygg ett eget storpack. Varje kaka är ett steg närmare EE25A:s studentflak och målet på 25 000 kronor.</p>
           <a class="button" href="#smaker">Utforska kakorna</a>
         </div>
-        <div class="hero-picture" aria-label="Låda med kakor">🍪</div>
+        <div class="hero-picture" role="img" aria-label="Illustration av kakor">🍪</div>
       </div>
     </section>
 
@@ -127,7 +241,7 @@
       <div class="wrap">
         <h2 class="section-heading">Våra kakfavoriter</h2>
         <p class="section-lead">Klassiska smaker och goda nyheter för hela sällskapet.</p>
-        <div class="products" id="products"></div>
+        <div class="products" id="products" aria-live="polite"></div>
       </div>
     </section>
 
@@ -137,9 +251,9 @@
         <h2>Bygg ditt eget storpack</h2>
         <p>Välj exakt tre av våra kakfavoriter för 200 kr.</p>
         <div class="flavour-grid" id="flavour-grid"></div>
-        <strong id="selection-count">Valda smaker: 0 av 3</strong><br><br>
+        <p><strong id="selection-count" aria-live="polite">Valda smaker: 0 av 3</strong></p>
         <button class="button" id="add-custom-pack" type="button">Lägg storpack i varukorgen</button>
-        <button class="button" id="clear-selection" type="button">Rensa val</button>
+        <button class="button secondary-button" id="clear-selection" type="button">Rensa val</button>
       </div>
     </section>
 
@@ -148,7 +262,9 @@
         <span class="eyebrow">Vi gör det tillsammans</span>
         <h2>Hjälp oss nå 25 000 kr!</h2>
         <p><strong><span id="collected-label">0</span> kr</strong> av 25 000 kr</p>
-        <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Insamlingens framsteg" aria-valuemin="0" aria-valuemax="25000" aria-valuenow="0">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
       </div>
     </section>
 
@@ -156,12 +272,16 @@
       <div class="wrap">
         <h2 class="section-heading">Din beställning</h2>
         <div class="order-box">
-          <div id="cart-content"></div>
+          <div id="cart-content" aria-live="polite"></div>
           <form id="order-form">
-            <input name="name" type="text" placeholder="Namn" required>
-            <input name="email" type="email" placeholder="E-post" required>
-            <textarea name="message" placeholder="Övriga önskemål"></textarea>
+            <label for="customer-name">Namn</label>
+            <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Ditt namn" required>
+            <label for="customer-email">E-post</label>
+            <input id="customer-email" name="email" type="email" autocomplete="email" placeholder="din@epost.se" required>
+            <label for="customer-message">Övriga önskemål (valfritt)</label>
+            <textarea id="customer-message" name="message" placeholder="Skriv eventuella önskemål här"></textarea>
             <button class="button" type="submit">Skicka beställning via e-post</button>
+            <small>Beställningen öppnas i ditt e-postprogram för att du ska kunna skicka den.</small>
           </form>
         </div>
       </div>
@@ -179,180 +299,169 @@
   <script>
     const insamlatBelopp = 0;
     const malBelopp = 25000;
-    const kakor=[
-      {namn:"Chokladkakor",pris:149,ikon:"🍫",beskrivning:"Mjuksega kakor med rik chokladsmak."},
-      {namn:"Havrekakor",pris:99,ikon:"🌾",beskrivning:"Klassiska, knapriga havrekakor."},
-      {namn:"Drömmar",pris:99,ikon:"✨",beskrivning:"Spröda kakor som smälter i munnen."},
-      {namn:"Kolasnittar",pris:119,ikon:"🍯",beskrivning:"Knapriga snittar med kolasmak."},
-      {namn:"Hallongrottor",pris:149,ikon:"🍓",beskrivning:"Möra kakor med hallonsylt."},
-      {namn:"Kanelkakor",pris:119,ikon:"🤎",beskrivning:"Spröda kakor med kanel."},
-      {namn:"Syltkakor",pris:129,ikon:"🍒",beskrivning:"Smöriga kakor med sylt."},
-      {namn:"Kokostoppar",pris:149,ikon:"🥥",beskrivning:"Gyllene och söta kokostoppar."},
-      {namn:"Vaniljkakor",pris:99,ikon:"🌼",beskrivning:"Milda kakor med vanilj."},
-      {namn:"Chokladsnittar",pris:129,ikon:"🍪",beskrivning:"Spröda chokladsnittar."},
-      {namn:"Daimkakor",pris:169,ikon:"🍬",beskrivning:"Kakor med daim och choklad."},
-      {namn:"Brysselkex",pris:119,ikon:"🌸",beskrivning:"Möra kakor med sockerkant."},
-      {namn:"Pepparkakor",pris:99,ikon:"⭐",beskrivning:"Tunna kryddiga kakor."},
-      {namn:"Mördegskakor",pris:149,ikon:"🧈",beskrivning:"Smöriga klassiska kakor."},
-      {namn:"Citronkakor",pris:129,ikon:"🍋",beskrivning:"Friska kakor med citron."}
+    const kakor = [
+      { namn: "Chokladkakor", pris: 149, ikon: "🍫", beskrivning: "Mjuksega kakor med rik chokladsmak." },
+      { namn: "Havrekakor", pris: 99, ikon: "🌾", beskrivning: "Klassiska, knapriga havrekakor." },
+      { namn: "Drömmar", pris: 99, ikon: "✨", beskrivning: "Spröda kakor som smälter i munnen." },
+      { namn: "Kolasnittar", pris: 119, ikon: "🍯", beskrivning: "Knapriga snittar med kolasmak." },
+      { namn: "Hallongrottor", pris: 149, ikon: "🍓", beskrivning: "Möra kakor med hallonsylt." },
+      { namn: "Kanelkakor", pris: 119, ikon: "🤎", beskrivning: "Spröda kakor med kanel." },
+      { namn: "Syltkakor", pris: 129, ikon: "🍒", beskrivning: "Smöriga kakor med sylt." },
+      { namn: "Kokostoppar", pris: 149, ikon: "🥥", beskrivning: "Gyllene och söta kokostoppar." },
+      { namn: "Vaniljkakor", pris: 99, ikon: "🌼", beskrivning: "Milda kakor med vanilj." },
+      { namn: "Chokladsnittar", pris: 129, ikon: "🍪", beskrivning: "Spröda chokladsnittar." },
+      { namn: "Daimkakor", pris: 169, ikon: "🍬", beskrivning: "Kakor med daim och choklad." },
+      { namn: "Brysselkex", pris: 119, ikon: "🌸", beskrivning: "Möra kakor med sockerkant." },
+      { namn: "Pepparkakor", pris: 99, ikon: "⭐", beskrivning: "Tunna kryddiga kakor." },
+      { namn: "Mördegskakor", pris: 149, ikon: "🧈", beskrivning: "Smöriga klassiska kakor." },
+      { namn: "Citronkakor", pris: 129, ikon: "🍋", beskrivning: "Friska kakor med citron." }
     ];
 
-    const varukorg=[];
-    const valdaSmaker=new Set();
-    document.getElementById("year").textContent=new Date().getFullYear();
+    const varukorg = [];
+    const valdaSmaker = new Set();
+    const products = document.getElementById("products");
+    const flavourGrid = document.getElementById("flavour-grid");
+    const menuButton = document.getElementById("menu-button");
+    const navigation = document.getElementById("site-navigation");
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    document.getElementById("products").innerHTML=kakor.map((kaka,index)=>`
+    products.innerHTML = kakor.map((kaka, index) => `
       <article class="product">
-        <div class="product-art">${kaka.ikon}</div>
+        <div class="product-art" aria-hidden="true">${kaka.ikon}</div>
         <h3>${kaka.namn}</h3>
         <p>${kaka.beskrivning}</p>
         <div class="price-row">
           <strong>${kaka.pris} kr</strong>
-          <button class="button" type="button" data-cookie="${index}">Lägg till</button>
+          <button class="button" type="button" data-cookie="${index}" aria-label="Lägg till ${kaka.namn} i varukorgen">Lägg till</button>
         </div>
       </article>
     `).join("");
 
-    document.getElementById("flavour-grid").innerHTML=kakor.map((kaka,index)=>`
+    flavourGrid.innerHTML = kakor.map((kaka, index) => `
       <div class="flavour-option">
-        <label>
-          <input type="checkbox" value="${index}">
-          ${kaka.ikon} ${kaka.namn}
-        </label>
+        <label><input type="checkbox" value="${index}"> <span>${kaka.ikon} ${kaka.namn}</span></label>
       </div>
     `).join("");
 
-    function addToCart(name,price,details=""){
-      const key=`${name}${details?` — ${details}`:""}`;
-      const existing=varukorg.find(item=>item.key===key);
-      if(existing) existing.antal++;
-      else varukorg.push({key,name,price,details,antal:1});
+    function updateFlavourInfo() {
+      document.getElementById("selection-count").textContent = `Valda smaker: ${valdaSmaker.size} av 3`;
+    }
+
+    function updateCart() {
+      const count = varukorg.reduce((sum, item) => sum + item.antal, 0);
+      const countLabel = document.getElementById("cart-count");
+      countLabel.textContent = count;
+      countLabel.parentElement.setAttribute("aria-label", `Gå till varukorgen, ${count} ${count === 1 ? "vara" : "varor"}`);
+      const content = document.getElementById("cart-content");
+
+      if (!varukorg.length) {
+        content.innerHTML = '<p class="cart-empty">Varukorgen är tom. Välj kakor ovan för att lägga till dem.</p>';
+        return;
+      }
+
+      const total = varukorg.reduce((sum, item) => sum + item.pris * item.antal, 0);
+      content.innerHTML = varukorg.map((item, index) => `
+        <div class="cart-item">
+          <div><strong>${item.namn}</strong>${item.detaljer ? `<br><small>${item.detaljer}</small>` : ""}</div>
+          <div class="cart-item-actions">
+            ${item.pris * item.antal} kr · ${item.antal} st<br>
+            <button class="remove-button" type="button" data-cart-index="${index}">Ta bort en</button>
+          </div>
+        </div>
+      `).join("") + `<p><strong>Totalt: ${total} kr</strong></p>`;
+    }
+
+    function addToCart(namn, pris, detaljer = "") {
+      const existing = varukorg.find(item => item.namn === namn && item.detaljer === detaljer);
+      if (existing) existing.antal += 1;
+      else varukorg.push({ namn, pris, detaljer, antal: 1 });
       updateCart();
     }
 
-    document.getElementById("products").addEventListener("click",event=>{
-      const button=event.target.closest("[data-cookie]");
-      if(!button)return;
-      const kaka=kakor[Number(button.dataset.cookie)];
-      addToCart(kaka.namn,kaka.pris);
+    products.addEventListener("click", event => {
+      const button = event.target.closest("[data-cookie]");
+      if (!button) return;
+      const kaka = kakor[Number(button.dataset.cookie)];
+      if (kaka) addToCart(kaka.namn, kaka.pris);
     });
 
-    document.getElementById("flavour-grid").addEventListener("change",event=>{
-      const input=event.target;
-      if(input.type!="checkbox")return;
-      const index=Number(input.value);
-      if(input.checked){
-        if(valdaSmaker.size>=3){
-          input.checked=false;
+    flavourGrid.addEventListener("change", event => {
+      const input = event.target;
+      if (!input.matches('input[type="checkbox"]')) return;
+      const index = Number(input.value);
+      if (input.checked) {
+        if (valdaSmaker.size >= 3) {
+          input.checked = false;
           alert("Du kan bara välja tre smaker.");
           return;
         }
         valdaSmaker.add(index);
-      }else valdaSmaker.delete(index);
+      } else {
+        valdaSmaker.delete(index);
+      }
       updateFlavourInfo();
     });
 
-    function updateFlavourInfo(){
-      document.getElementById("selection-count").textContent=`Valda smaker: ${valdaSmaker.size} av 3`;
-    }
-
-    document.getElementById("clear-selection").addEventListener("click",()=>{
+    document.getElementById("clear-selection").addEventListener("click", () => {
       valdaSmaker.clear();
-      document.querySelectorAll("#flavour-grid input").forEach(input=>input.checked=false);
+      flavourGrid.querySelectorAll('input[type="checkbox"]').forEach(input => { input.checked = false; });
       updateFlavourInfo();
     });
 
-    document.getElementById("add-custom-pack").addEventListener("click",()=>{
-      if(valdaSmaker.size!==3){
+    document.getElementById("add-custom-pack").addEventListener("click", () => {
+      if (valdaSmaker.size !== 3) {
         alert("Välj exakt tre olika smaker.");
         return;
       }
-      const picks=[...valdaSmaker].map(index=>kakor[index].namn);
-      addToCart("Storpack",200,picks.join(", "));
+      const picks = [...valdaSmaker].map(index => kakor[index].namn);
+      addToCart("Storpack", 200, picks.join(", "));
     });
 
-    function updateCart(){
-      const count=varukorg.reduce((sum,item)=>sum+item.antal,0);
-      document.getElementById("cart-count").textContent=count;
-      const content=document.getElementById("cart-content");
-
-      if(!varukorg.length){
-        content.innerHTML='<p class="cart-empty">Varukorgen är tom.</p>';
-        return;
-      }
-
-      const total=varukorg.reduce((sum,item)=>sum+item.price*item.antal,0);
-      content.innerHTML=varukorg.map((item,index)=>`
-        <div class="cart-item">
-          <div><strong>${item.name}</strong>${item.details?`<br><small>${item.details}</small>`:""}</div>
-          <div>
-            ${item.price*item.antal} kr · ${item.antal} st
-            <button type="button" data-cart-action="remove" data-index="${index}">Ta bort</button>
-          </div>
-        </div>
-      `).join("")+`<p><strong>Totalt: ${total} kr</strong></p>`;
-    }
-
-    document.getElementById("cart-content").addEventListener("click",event=>{
-      const button=event.target.closest("[data-cart-action]");
-      if(!button)return;
-      const index=Number(button.dataset.index);
-      if(varukorg[index].antal>1)varukorg[index].antal--;
-      else varukorg.splice(index,1);
+    document.getElementById("cart-content").addEventListener("click", event => {
+      const button = event.target.closest("[data-cart-index]");
+      if (!button) return;
+      const index = Number(button.dataset.cartIndex);
+      if (!Number.isInteger(index) || !varukorg[index]) return;
+      if (varukorg[index].antal > 1) varukorg[index].antal -= 1;
+      else varukorg.splice(index, 1);
       updateCart();
     });
 
-    const amount=Math.max(0,Math.min(insamlatBelopp,malBelopp));
-    document.getElementById("collected-label").textContent=amount.toLocaleString("sv-SE");
-    document.getElementById("progress-bar").style.width=`${amount/malBelopp*100}%`;
+    const amount = Math.max(0, Math.min(insamlatBelopp, malBelopp));
+    document.getElementById("collected-label").textContent = amount.toLocaleString("sv-SE");
+    document.getElementById("progress-bar").style.width = `${amount / malBelopp * 100}%`;
+    document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", amount);
 
-   document.getElementById("order-form").addEventListener("submit", (event) => {
-  event.preventDefault();
+    document.getElementById("order-form").addEventListener("submit", event => {
+      event.preventDefault();
+      if (!varukorg.length) {
+        alert("Varukorgen är tom.");
+        return;
+      }
 
-  if (!varukorg.length) {
-    alert("Varukorgen är tom.");
-    return;
-  }
+      const data = new FormData(event.currentTarget);
+      const list = varukorg.map(item => `${item.antal}× ${item.namn}${item.detaljer ? ` — ${item.detaljer}` : ""}`).join("\n");
+      const total = varukorg.reduce((sum, item) => sum + item.pris * item.antal, 0);
+      const subject = encodeURIComponent("Ny kakbeställning");
+      const body = encodeURIComponent(`Hej!\n\nJag vill beställa:\n${list}\n\nTotalt: ${total} kr\n\nNamn: ${data.get("name")}\nE-post: ${data.get("email")}\nÖvrigt: ${data.get("message") || "-"}`);
+      window.location.href = `mailto:bulbulshardwork@gmail.com?subject=${subject}&body=${body}`;
+    });
 
-  const data = new FormData(event.currentTarget);
-  const list = varukorg
-    .map(item => `${item.antal}× ${item.key}`)
-    .join("\n");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "Stäng" : "Meny";
+    });
 
-  const total = varukorg.reduce(
-    (sum, item) => sum + item.price * item.antal,
-    0
-  );
-
-  const subject = encodeURIComponent("Ny kakbeställning");
-  const body = encodeURIComponent(
-    `Hej!
-
-Jag vill beställa:
-${list}
-
-Totalt: ${total} kr
-
-Namn: ${data.get("name")}
-E-post: ${data.get("email")}
-Övrigt: ${data.get("message") || "-"}`
-  );
-
-  window.location.href =
-    `mailto:bulbulshardwork@gmail.com?subject=${subject}&body=${body}`;
-const menuButton=document.getElementById("menu-button");
-const navigation=document.querySelector("header nav");
-
+    navigation.addEventListener("click", event => {
+      if (!event.target.closest("a")) return;
+      navigation.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "Meny";
+    });
 
     updateCart();
+    updateFlavourInfo();
   </script>
 </body>
 </html>
-menuButton.addEventListener("click",()=>{
-  const isOpen=navigation.classList.toggle("is-open");
-  menuButton.setAttribute("aria-expanded",String(isOpen));
-  menuButton.textContent=isOpen?"Stäng":"Meny";
-});
-   });
-
-    updateFlavourInfo();
